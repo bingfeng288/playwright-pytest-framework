@@ -1,0 +1,26 @@
+# Data-driven test cases for login functionality
+valid_login:
+  - username: "standard_user"
+    password: "secret_sauce"
+    description: "Standard user - normal login"
+  - username: "problem_user"
+    password: "secret_sauce"
+    description: "Problem user - login succeeds but has UI issues"
+
+invalid_login:
+  - username: "standard_user"
+    password: "wrong_password"
+    expected_error: "Epic sadface: Username and password do not match any user in this service"
+    description: "Wrong password"
+  - username: "unknown_user"
+    password: "secret_sauce"
+    expected_error: "Epic sadface: Username and password do not match any user in this service"
+    description: "Unknown username"
+  - username: ""
+    password: ""
+    expected_error: "Epic sadface: Username is required"
+    description: "Empty credentials"
+  - username: "locked_out_user"
+    password: "secret_sauce"
+    expected_error: "Epic sadface: Sorry, this user has been locked out."
+    description: "Locked out user"
